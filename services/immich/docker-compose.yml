@@ -15,7 +15,7 @@ services:
     image: ghcr.io/immich-app/immich-server:${IMMICH_VERSION:-release}
 
     depends_on:
-      immich_redis:
+      immich_valkey:
         condition: service_started
       immich_postgres:
         condition: service_started
@@ -26,7 +26,7 @@ services:
       - caddy-net
 
     ports:
-      - ${PORT_IMMICH}:2283
+      - ${PORT_IMMICH}:2283\
 
     extends:
       file: staticconfig/immich-server/hwaccel.transcoding.yml
@@ -40,7 +40,7 @@ services:
       DB_USERNAME: ${IMMICH_DB_USERNAME}
       DB_DATABASE_NAME: ${IMMICH_DB_NAME}
 
-      REDIS_HOSTNAME: immich_redis
+      REDIS_HOSTNAME: immich_valkey
     
     labels:
       - homepage.group=Lifestyle
@@ -70,9 +70,9 @@ services:
     container_name: immich_machine_learning
     image: ghcr.io/immich-app/immich-machine-learning:${IMMICH_VERSION:-release}
 
-    # extends: # uncomment this section for hardware acceleration - see https://immich.app/docs/features/ml-hardware-acceleration
-    #   file: hwaccel.ml.yml
-    #   service: cpu # set to one of [armnn, cuda, rocm, openvino, openvino-wsl, rknn] for accelerated inference - use the `-wsl` version for WSL2 where applicable
+    extends:
+      file: staticconfig/immich-server/hwaccel.transcoding.yml
+      service: cpu # set to one of [armnn, rknn, cpu, cuda, rocm, openvino, openvino-wsl] for accelerated transcoding
 
     networks:
       - immich-net
@@ -82,6 +82,7 @@ services:
 
     environment:
       TZ: ${TZ}
+      MACHINE_LEARNING_MODEL_REVISION: v2 # see https://github.com/immich-app/immich/releases#release-v3.3.0
 
     labels:
       - homepage.group=Back End
@@ -98,22 +99,22 @@ services:
 
 
 
-  immich_redis:
-    container_name: immich_redis
-    image: docker.io/valkey/valkey:9@sha256:4963247afc4cd33c7d3b2d2816b9f7f8eeebab148d29056c2ca4d7cbc966f2d9
+  immich_valkey:
+    container_name: immich_valkey
+    image: docker.io/valkey/valkey:9@sha256:3add1a336a920ea54770a001ab6feb3da5fceea96a40373a3a2cd469b815f0b7
     
     networks:
       - immich-net
 
     labels:
       - homepage.group=Brokers
-      - homepage.name=Immich | Redis
-      - homepage.icon=redis
+      - homepage.name=Immich | valkey
+      - homepage.icon=valkey
       - homepage.weight=850
       - dockpeek.tags=pinned,custom-build
 
     healthcheck:
-      test: redis-cli ping || exit 1
+      test: valkey-cli ping || exit 1
 
     restart: unless-stopped
 
