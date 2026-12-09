@@ -9,7 +9,8 @@
 ## Environment and Configuration
 
 ### Files
-1. Copy all files in `./configtemplates/homepage` to your config directory for homepage `${CONFIGDIR}/homepage`
+1. Copy all files in `./configtemplates/homepage` to your config directory for homepage `${CONFIGDIR}/homepage`. Modify as required
+1. Create a dummy file on each physical drive you want monitored for diskspace. `setup-disk-space-monitoring.sh` is available as a guide or functioning tool. Homepage does not traverse files to determine diskspace/ The goal is to avoid preduce attack surfaces by providing a specific file instead of wildcard access to a drive or directory (eg. `/`). That riskier approach may reveal ssh keys, etc to Homepage which is absolutely unnecessary.
 
 ### Ports
 
@@ -21,7 +22,7 @@
 - `SERVER_URL` - universal. your internal url
 
 ### Functionality
-- You may need to alter the `SYS_DISK#` variables in `.env` and related Volume mappings in the *docker-compose* depending on your harddrive situation. Currently, I have 3 drives supported by 1 parity drive for a total of 4.
+- You may need to alter the `SYS_DISK#` variables in `.env` and related "dummy file" mappings in the *docker-compose* depending on your harddrive situation.
 - Edit the new `widgets.yaml`. Align the `disk:` section to your Volume mappings
 - Edit the new `docker.yaml`. Paste the value of `PORT_SOCKY_PROXY` into `port:`
 - Refer to Homepage's documentation to customize the app beyond each of the containers; such as theme, bookmarks, etc.

@@ -47,11 +47,19 @@ labels:
 source: docker
 container_name:
  - paperless_db
- - rallly_db
  - tandoor_db
  - immich_postrgres
+ - voidauth_db
 labels:
   type: postgres
+
+---
+source: docker
+container_name:
+ - grimmory_db
+ - pricebuddy-db
+labels:
+  type: mariadb
 
 ---
 source: docker

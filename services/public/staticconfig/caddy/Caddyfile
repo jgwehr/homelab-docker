@@ -121,14 +121,23 @@ www.{$DOMAIN} {
   redir {$DOMAIN}{uri}
 }
 
-books.{$DOMAIN} {
+
+
+{$EXTERNAL_KARAKEEP}.{$DOMAIN} {
+  import headers
+  import main
+
+  reverse_proxy karakeep:3000
+}
+
+{$EXTERNAL_GRIMMORY}.{$DOMAIN} {
   import headers
   import main
 
   reverse_proxy grimmory:6060
 }
 
-ghs.{$DOMAIN} {
+{$EXTERNAL_GHS}.{$DOMAIN} {
   import headers
   import main
   import voidauth
@@ -151,35 +160,39 @@ ghs-server.{$DOMAIN} {
   reverse_proxy @websockets gloomhaven-server:8080
 }
 
-grist.{$DOMAIN} {
+{$EXTERNAL_GRIST}.{$DOMAIN} {
   import headers
   import main
 
   reverse_proxy grist:8484
 }
 
-immich.{$DOMAIN} {
+{$EXTERNAL_IMMICH}.{$DOMAIN} {
   import headers
   import main
+
+  reverse_proxy immich-server:2283 {
+    header_up Host {host}
+    header_up X-Real-IP {remote_host}
+  }
+}
+
+{$EXTERNAL_IMMICH_PROXY}.{$DOMAIN} {
+  import headers
+  import main
+  import voidauth
 
   reverse_proxy immich_public-proxy:3000
 }
 
-jelly.{$DOMAIN} {
+{$EXTERNAL_JELLYFIN}.{$DOMAIN} {
   import headers
   import main
 
   reverse_proxy jellyfin:8096
 }
 
-meet.{$DOMAIN} {
-  import headers
-  import main
-
-  reverse_proxy rallly:3000
-}
-
-oath.{$DOMAIN} {
+{$EXTERNAL_OATHSWORN}.{$DOMAIN} {
   import headers
   import main
   import voidauth
@@ -190,7 +203,7 @@ oath.{$DOMAIN} {
 	}
 }
 
-recipe.{$DOMAIN} {
+{$EXTERNAL_TANDOOR}.{$DOMAIN} {
   import headers
   import main
 
@@ -202,21 +215,21 @@ recipe.{$DOMAIN} {
   reverse_proxy tandoor:80
 }
 
-request.{$DOMAIN} {
+{$EXTERNAL_REQUESTS}.{$DOMAIN} {
   import headers
   import main
 
   reverse_proxy jellyseerr:5055
 }
 
-status.{$DOMAIN} {
+{$EXTERNAL_STATUS}.{$DOMAIN} {
   import headers
   import main
 
   reverse_proxy uptime-kuma:3001
 }
 
-void.{$DOMAIN} {
+{$EXTERNAL_VOIDAUTH}.{$DOMAIN} {
   import headers
   import main
 
@@ -226,20 +239,47 @@ void.{$DOMAIN} {
 
 
 ## Local Domains
-cragheart.local {
+{$INTERNAL_HOMEPAGE}.{$HOST_DOMAIN} {
   import headers
   import main
   import internal-only
 
   tls internal
 
-  reverse_proxy http://192.168.1.203:81 {
+  reverse_proxy http://{$SERVER_URL}:81 {
     header_up Host {host}
     header_up X-Real-IP {remote_host}
   }
 }
 
-ghs.local {
+{$EXTERNAL_KARAKEEP}.{$HOST_DOMAIN} {
+  import headers
+  import main
+  import internal-only
+
+  tls internal
+
+  reverse_proxy karakeep:3000 {
+    header_up Host {host}
+    header_up X-Real-IP {remote_host}
+  }
+}
+
+{$EXTERNAL_GRIMMORY}.{$HOST_DOMAIN} {
+  import headers
+  import main
+  import internal-only
+
+  tls internal
+
+  reverse_proxy grimmory:6060 {
+    header_up Host {host}
+    header_up X-Real-IP {remote_host}
+  }
+}
+
+
+{$EXTERNAL_GHS}.{$HOST_DOMAIN} {
   import headers
   import main
   import internal-only
@@ -252,46 +292,46 @@ ghs.local {
   }
 }
 
-pihole.local {
+{$INTERNAL_PIHOLE}.{$HOST_DOMAIN} {
   import headers
   import main
   import internal-only
 
   tls internal
 
-  reverse_proxy http://192.168.1.203:82 {
+  reverse_proxy http://{$SERVER_URL}:82 {
     header_up Host {host}
     header_up X-Real-IP {remote_host}
   }
 }
 
-mindthief.local {
+{$INTERNAL_PIHOLE2}.{$HOST_DOMAIN} {
   import headers
   import main
   import internal-only
 
   tls internal
 
-  reverse_proxy http://192.168.1.201:80 {
+  reverse_proxy http://{$SERVER_URL}:80 {
     header_up Host {host}
     header_up X-Real-IP {remote_host}
   }
 }
 
-ha.local {
+ha.{$HOST_DOMAIN} {
   import headers
   import main
   import internal-only
 
   tls internal
 
-  reverse_proxy http://192.168.1.203:8123 {
+  reverse_proxy http://{$SERVER_URL}:8123 {
     header_up Host {host}
     header_up X-Real-IP {remote_host}
   }
 }
 
-jelly.local {
+{$EXTERNAL_JELLYFIN}.{$HOST_DOMAIN} {
   import headers
   import main
   import internal-only
@@ -303,4 +343,70 @@ jelly.local {
     header_up X-Real-IP {remote_host}
   }
   
+}
+
+
+#### WORK IN PROGRESS
+dnd.{$DOMAIN} {
+  import headers
+  import main
+
+  reverse_proxy grimoire:9481
+}
+
+
+obsidian.{$DOMAIN} {
+  import headers
+  import main
+
+  @root {
+    method GET
+    path /
+  }
+  @session {
+    path /_session /_session/*
+  }
+  @vault_db {
+    path /obsidiannotes /obsidiannotes/*
+    path /couchdb/*
+  }
+
+  @cors_preflight {
+    method OPTIONS
+  }
+
+
+  # Proxy matching allowed routes to CouchDB
+  handle @root {
+    reverse_proxy couchdb_obsidian:5984
+  }
+
+  handle @session {
+    reverse_proxy couchdb_obsidian:5984
+  }
+
+  handle @vault_db {
+    reverse_proxy couchdb_obsidian:5984
+  }
+
+  handle @cors_preflight {
+    header Access-Control-Allow-Origin "{header.Origin}"
+    header Access-Control-Allow-Methods "GET, POST, PUT, DELETE, OPTIONS"
+    header Access-Control-Allow-Headers "Authorization, Content-Type, Accept, Origin, Referer, X-Requested-With, X-Couch-Full-Commit, X-Couch-Persist, X-Couch-Update-Seq"
+    header Access-Control-Allow-Credentials "true"
+    respond "" 204
+  }
+
+  # Reject everything else explicitly
+  handle {
+    respond "Access Denied" 403
+  }
+  
+}
+
+{$EXTERNAL_TREK}.{$DOMAIN} {
+  import headers
+  import main
+
+  reverse_proxy trek:3000
 }
