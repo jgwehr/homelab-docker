@@ -32,11 +32,13 @@ services:
       PAPERLESS_OCR_LANGUAGE: 'eng'
       PAPERLESS_SECRET_KEY: ${PAPERLESS_SECRETKEY}
       PAPERLESS_DATE_ORDER: MDY
+      PAPERLESS_CONSUMER_RECURSIVE: true
 
       PAPERLESS_WEBSERVER_WORKERS: 2
-      PAPERLESS_CONSUMER_POLLING: 600 # only needed if not NFS: https://docs.paperless-ngx.com/troubleshooting/#consumer-fails-to-pickup-any-new-files
+      #PAPERLESS_CONSUMER_POLLING: 600 # for non-polling filesystems (eg. NFS): https://docs.paperless-ngx.com/troubleshooting/#consumer-fails-to-pickup-any-new-files
 
       PAPERLESS_REDIS: redis://paperless_broker:6379
+
       PAPERLESS_DBHOST: paperless_db
       PAPERLESS_DBNAME: ${PAPERLESS_DB_NAME}
       PAPERLESS_DBUSER: ${PAPERLESS_DB_USER}
@@ -46,21 +48,23 @@ services:
       PAPERLESS_ALLOWED_HOSTS: ${EXTERNAL_PAPERLESS}.${DOMAIN},192.168.1.203
       PAPERLESS_CORS_ALLOWED_ORIGINS: https://${EXTERNAL_PAPERLESS}.${DOMAIN}
 
+      # App Behavior
+      PAPERLESS_EMAIL_TASK_CRON: disable # I haven't set SMTP/email up
+
+      # OIDC / SSO
       PAPERLESS_ACCOUNT_ALLOW_SIGNUPS: false
       PAPERLESS_APPS: "allauth.socialaccount.providers.openid_connect"
       PAPERLESS_SOCIALACCOUNT_PROVIDERS: '{"openid_connect": {"APPS": [{"provider_id": "oidc","name": "${VOIDAUTH_NAME}","client_id": "${PAPERLESS_OIDC_CLIENT_ID}","secret": "${PAPERLESS_OIDC_CLIENT_SECRET}","settings": { "server_url": "https://${EXTERNAL_VOIDAUTH}.${DOMAIN}/oidc/.well-known/openid-configuration"}}]}}'
       PAPERLESS_SOCIALACCOUNT_ALLOW_SIGNUPS: false
       PAPERLESS_SOCIAL_AUTO_SIGNUP: false
 
+      # AI
       PAPERLESS_AI_ENABLED: true
-      PAPERLESS_AI_MODEL: ollama
-      PAPERLESS_AI_LLM_ENDPOINT: http://ollama:11434
-      PAPERLESS_AI_LLM_MODEL: llama3.1:latest
-      PAPERLESS_AI_LLM_EMBEDDING_MODEL: nomic-embed-text:latest
       PAPERLESS_AI_LLM_BACKEND: ollama
       PAPERLESS_AI_LLM_EMBEDDING_BACKEND: ollama
-      
-      PAPERLESS_AI_MODEL_PORT: ${PORT_OLLAMA}
+      PAPERLESS_AI_LLM_EMBEDDING_MODEL: nomic-embed-text:latest
+      PAPERLESS_AI_LLM_ENDPOINT: http://ollama:11434
+      PAPERLESS_AI_LLM_MODEL: llama3.1:latest
 
     labels:
       - homepage.group=Office
