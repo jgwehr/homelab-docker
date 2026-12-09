@@ -326,3 +326,84 @@ services:
       - ${DOWNLOADDIR}/youtube:/downloads
 
     restart: unless-stopped
+
+###################
+# IPTV over VPN
+####################
+  
+
+  dispatcharr:
+    image: ghcr.io/dispatcharr/dispatcharr:latest
+    container_name: dispatcharr
+
+    depends_on:
+      gluetun:
+        condition: service_healthy
+
+    cap_add:
+      - SYS_NICE # Allows UWSGI_NICE_LEVEL=-5 for smoother stream priority\
+    network_mode: service:gluetun # ONLY provide network config in the gluetun container
+
+    # Optional for hardware acceleration
+    devices:
+      - /dev/dri:/dev/dri  # For Intel/AMD GPU acceleration (VA-API)
+
+
+    environment:
+      PUID: ${DISPATCHARR_PUID}
+      PGID: ${PGID_DOCKER}
+      TZ: ${TZ}
+
+      DISPATCHARR_ENV: aio
+      REDIS_HOST: localhost
+      CELERY_BROKER_URL: redis://localhost:6379/0
+      DISPATCHARR_LOG_LEVEL: warn
+
+      # Port nginx listens on (default 9191). Must match the container port in
+      # ports: above (e.g. DISPATCHARR_PORT=8080 with "8080:8080").
+      #- DISPATCHARR_PORT=9191
+
+      # Redis idle-client timeout in seconds, and per-process redis-py /
+      # django-redis pool cap (Optional, defaults: 300 / 50)
+      #- REDIS_IDLE_TIMEOUT=300
+      #- REDIS_MAX_CONNECTIONS=50
+      # First-time web setup from a public IP (optional). When unset, only
+      # local/private networks may POST to initialize-superuser.
+      #- DISPATCHARR_SETUP_ALLOWED_IP=203.0.113.50
+
+      # Outer reverse proxy trust (optional). When unset, private/loopback peers
+      # may set X-Real-IP / X-Forwarded-For (typical Docker/Traefik setups).
+      # Set to a specific IP/CIDR to narrow trust, or none to ignore proxy headers.
+      # Reverse Proxy Auth (Settings) needs this set explicitly: the unset default
+      # is never trusted for sign-in.
+      #- DISPATCHARR_TRUSTED_PROXIES=172.18.0.0/16
+      #- DISPATCHARR_TRUSTED_PROXIES=none
+
+      # Process Priority Configuration (Optional)
+      # Lower values = higher priority. Range: -20 (highest) to 19 (lowest)
+      # Negative values require cap_add: SYS_NICE (uncomment below)
+      UWSGI_NICE_LEVEL: -5   # uWSGI/FFmpeg/Streaming (default: 0, recommended: -5 for high priority)
+      # CELERY_NICE_LEVEL: 5   # Celery/EPG/Background tasks (default: 5, low priority)
+
+      # Worker count (Optional, tune memory vs throughput; range: 1-20)
+      UWSGI_WORKERS: 3       # uWSGI gevent workers (default: 4)
+      CELERY_MAX_WORKERS: 4  # Celery prefork autoscale max (default: 6)
+      CELERY_MIN_WORKERS: 1  # Celery prefork autoscale min (default: 1; must be <= max)
+
+      # Soft open-file limit for uwsgi/daphne/celery (Optional, default: 65536)
+      #- DISPATCHARR_NOFILE=65536
+
+    labels:
+      - homepage.group=Downloads
+      - homepage.name=Dispatcharr
+      - homepage.icon=dispatcharr
+      - homepage.weight=1001
+      - homepage.href=http://${SERVER_URL}:9191/web/
+      - dockpeek.ports=9191
+      - dockpeek.tags=vpn,sys_nice
+
+    volumes:
+      - ${DIR_CONFIG}/dispatcharr:/data
+      - /etc/localtime:/etc/localtime:ro
+
+    restart: unless-stopped
