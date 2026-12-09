@@ -14,7 +14,6 @@ services:
       - caddy-net # provides access for the reverse proxy
       - karakeep-net # provides access for the internal services (meilisearch, chrome, ollama)
 
-
     ports:
       - ${PORT_KARAKEEP}:3000
 

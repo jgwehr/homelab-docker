@@ -7,7 +7,7 @@ services:
 ####################
 
   voidauth:
-    image: ghcr.io/voidauth/voidauth:1.15.2
+    image: ghcr.io/voidauth/voidauth:1.16.0
     container_name: voidauth
 
     depends_on:

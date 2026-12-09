@@ -47,7 +47,6 @@ labels:
 source: docker
 container_name:
  - paperless_db
- - rallly_db
  - tandoor_db
  - immich_postrgres
  - voidauth_db
