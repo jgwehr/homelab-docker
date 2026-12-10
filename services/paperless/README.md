@@ -43,7 +43,7 @@ Standard OIDC
 - `VOIDAUTH_NAME`
 
 ### Data and Backups
-- `CONFIGDIR` - universal. where the containers store their configuration data (aka Volume)
+- `DIR_CONFIG` - universal. where the containers store their configuration data (aka Volume)
 - `PAPERLESS_CONSUMEDIR` - this is where you'd configure SAMBA to allow network access to. Files placed in this directory are consumed, and moved, by paperless
 - `DIR_BACKUPS` - Document export commands go here
 - `DIR_STATIC` - uploaded documents go here

@@ -29,7 +29,7 @@ services:
 
       FTLCONF_dhcp_active: ${PIHOLE_DHCP_ACTIVE:-false}
       FTLCONF_dns_listeningMode: 'all'
-      FTLCONF_dns_upstreams: '127.0.0.1#${PORT_DNS_RESOLVER}' # Port is also hardcoded in ${CONFIGDIR}/pihole-unbound/unbound/unbound.conf.d/10-pi-hole.conf
+      FTLCONF_dns_upstreams: '127.0.0.1#${PORT_DNS_RESOLVER}' # Port is also hardcoded in ${DIR_CONFIG}/pihole-unbound/unbound/unbound.conf.d/10-pi-hole.conf
       FTLCONF_dns_domain_name: ${PIHOLE_DOMAIN:-lan}
       #FTLCONF_webserver_api_pwhash:
 
@@ -55,10 +55,10 @@ services:
 
     volumes:
       # For persisting Pi-hole's databases and common configuration file
-      - ${CONFIGDIR}/pihole-unbound/pihole/etc-pihole:/etc/pihole
+      - ${DIR_CONFIG}/pihole-unbound/pihole/etc-pihole:/etc/pihole
 
       # Uncomment the below if you have custom dnsmasq config files that you want to persist. Not needed for most starting fresh with Pi-hole v6. If you're upgrading from v5 you and have used this directory before, you should keep it enabled for the first v6 container start to allow for a complete migration. It can be removed afterwards. Needs environment variable FTLCONF_misc_etc_dnsmasq_d: 'true'
-      #- ${CONFIGDIR}/pihole-unbound/pihole/etc-dnsmasq.d:/etc/dnsmasq.d
+      #- ${DIR_CONFIG}/pihole-unbound/pihole/etc-dnsmasq.d:/etc/dnsmasq.d
 
     cap_add:
       # See https://github.com/pi-hole/docker-pi-hole#note-on-capabilities
@@ -129,9 +129,9 @@ services:
 
     volumes:
       # main config
-      - ${CONFIGDIR}/pihole-unbound/unbound/unbound.conf:/etc/unbound/unbound.conf
+      - ${DIR_CONFIG}/pihole-unbound/unbound/unbound.conf:/etc/unbound/unbound.conf
       # custom config (unbound.conf.d/your-config.conf). unbound.conf includes these via wilcard include
-      - ${CONFIGDIR}/pihole-unbound/unbound/unbound.conf.d:/etc/unbound/unbound.conf.d
+      - ${DIR_CONFIG}/pihole-unbound/unbound/unbound.conf.d:/etc/unbound/unbound.conf.d
 
     deploy:
       resources:

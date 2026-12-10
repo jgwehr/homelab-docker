@@ -31,7 +31,7 @@ iSponsorBlockTV: https://github.com/dmunozv04/iSponsorBlockTV/wiki/Installation
 
 
 ### Data and Backups
-- `CONFIGDIR` - universal. where the containers store their configuration data (aka Volume)
+- `DIR_CONFIG` - universal. where the containers store their configuration data (aka Volume)
 
 ## Backups
 - Use Pi-hole's Teleport feature

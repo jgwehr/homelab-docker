@@ -28,7 +28,7 @@ n/a
 
 
 ### Data and Backups
-- `CONFIGDIR` - universal. where the containers store their configuration data (aka Volume)
+- `DIR_CONFIG` - universal. where the containers store their configuration data (aka Volume)
 - `DIR_AI` - LLM storage
 - `DIR_DB` - Karakeep's database
 - `DIR_DOCUMENT` - Karakeep downloads (such as images)

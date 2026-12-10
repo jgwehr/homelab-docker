@@ -148,7 +148,7 @@ services:
       - dockpeek.tags=pinned,db
     
     volumes:
-      - ${CONFIGDIR}/meilisearch:/meili_data #data includes your indexes and the documents they store
+      - ${DIR_CONFIG}/meilisearch:/meili_data #data includes your indexes and the documents they store
     
     deploy:
       resources:

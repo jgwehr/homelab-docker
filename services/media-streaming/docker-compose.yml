@@ -44,10 +44,10 @@ services:
       - /dev/dri/card0:/dev/dri/card0
 
     volumes:
-      - ${CONFIGDIR}/jellyfin:/config
+      - ${DIR_CONFIG}/jellyfin:/config
       - ${DIR_CACHE}/jellyfin:/cache
       - ${DIR_CACHE}/jellyfin-transcodes:/config/transcodes
-      - ${MEDIADIR}:/media:ro #naming, etc all handled by *arr apps
+      - ${DIR_MEDIA}:/media:ro #naming, etc all handled by *arr apps
     
     #deploy:
     #  resources:
@@ -60,7 +60,6 @@ services:
   iSponsorBlockTV:
     container_name: iSponsorBlockTV
     image: ghcr.io/dmunozv04/isponsorblocktv:latest
-
     
     network_mode: host
 
@@ -71,7 +70,7 @@ services:
       - dockpeek.tags=host
     
     volumes:
-    - ${CONFIGDIR}/isponsorblocktv:/app/data
+    - ${DIR_CONFIG}/isponsorblocktv:/app/data
 
     restart: unless-stopped
 

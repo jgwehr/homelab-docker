@@ -23,9 +23,9 @@ services:
       - PAPERLESS_DB_PASSWORD
 
     networks:
+      - ai-net
       - caddy-net
       - paperless-net
-      - ai-net
     
     ports:
       - ${PORT_PAPERLESS}:8000

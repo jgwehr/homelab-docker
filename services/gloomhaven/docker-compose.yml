@@ -46,7 +46,7 @@ services:
       - homepage.href=http://${SERVER_URL}:${PORT_GHS_SERVER}
 
     volumes:
-      - ${CONFIGDIR}/ghs:/root/.ghs # optional, to back up Party Sheets etc.
+      - ${DIR_CONFIG}/ghs:/root/.ghs # optional, to back up Party Sheets etc.
 
     deploy:
       resources:

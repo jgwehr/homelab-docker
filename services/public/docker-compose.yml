@@ -61,8 +61,8 @@ services:
 
     volumes:
       - ./staticconfig/caddy/Caddyfile:/etc/caddy/Caddyfile:ro # Required. Needs to be an extension-less file NOT a directory
-      - ${CONFIGDIR}/caddy/data:/data # Optional, house for certs. Caddy adds its own /caddy/ directory
-      - ${CONFIGDIR}/caddy/config:/config # Optional, JSON Config files. Caddy adds its own /caddy/ directory
+      - ${DIR_CONFIG}/caddy/data:/data # Optional, house for certs. Caddy adds its own /caddy/ directory
+      - ${DIR_CONFIG}/caddy/config:/config # Optional, JSON Config files. Caddy adds its own /caddy/ directory
       - ${DIR_STATIC}/tandoor_media:/www/tandoor:ro # recipe image files for Tandoor
       - /opt/docker/oathsworn:/www/oathsworn:ro #oathsworn app
 
@@ -95,7 +95,7 @@ services:
       - homepage.icon=duckdns
       - homepage.description=Dynamic DNS for external access
     volumes:
-      - ${CONFIGDIR}/duckdns:/config #optional
+      - ${DIR_CONFIG}/duckdns:/config #optional
 
     deploy:
       resources:

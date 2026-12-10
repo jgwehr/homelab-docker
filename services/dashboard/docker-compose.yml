@@ -24,7 +24,7 @@ services:
       HOMEPAGE_ALLOWED_HOSTS: ${SERVER_URL}:${PORT_DASH_HTTP},${HOST_NAME}.${HOST_DOMAIN}:${PORT_DASH_HTTP},${INTERNAL_HOMEPAGE}.${HOST_DOMAIN}
 
     volumes:
-      - ${CONFIGDIR}/homepage:/app/config # Make sure your local config directory exists
+      - ${DIR_CONFIG}/homepage:/app/config # Make sure your local config directory exists
       - ${DIR_STATIC}/icons:/app/public/icons #Optional. for custom icons
       - ${DIR_STATIC}/wallpaper:/app/public/images #Optional. for custom backgrounds
 

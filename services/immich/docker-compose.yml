@@ -166,14 +166,14 @@ services:
     
     environment:
       IMMICH_URL: http://192.168.1.203:${PORT_IMMICH}
-      PUBLIC_BASE_URL: https://${DOMAIN}
+      PUBLIC_BASE_URL: https://${EXTERNAL_IMMICH_PROXY}.${DOMAIN}
       
     labels:
       - homepage.group=Back End
       - homepage.name=Immich Public Proxy
       - homepage.icon=immich-public-proxy
       - homepage.descriptiopn=Provides secure public access to shared albums
-      - homepage.href=http://${SERVER_URL}:${PORT_IMMICH_PROXY}
+      - homepage.href=https://${EXTERNAL_IMMICH_PROXY}.${DOMAIN}
       - dockpeek.tags=oidc,caddy
 
     healthcheck:

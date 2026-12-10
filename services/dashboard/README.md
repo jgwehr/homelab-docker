@@ -9,7 +9,7 @@
 ## Environment and Configuration
 
 ### Files
-1. Copy all files in `./configtemplates/homepage` to your config directory for homepage `${CONFIGDIR}/homepage`. Modify as required
+1. Copy all files in `./configtemplates/homepage` to your config directory for homepage `${DIR_CONFIG}/homepage`. Modify as required
 1. Create a dummy file on each physical drive you want monitored for diskspace. `setup-disk-space-monitoring.sh` is available as a guide or functioning tool. Homepage does not traverse files to determine diskspace/ The goal is to avoid preduce attack surfaces by providing a specific file instead of wildcard access to a drive or directory (eg. `/`). That riskier approach may reveal ssh keys, etc to Homepage which is absolutely unnecessary.
 
 ### Ports
@@ -29,7 +29,7 @@
 
 
 ### Data and Backups
-- `CONFIGDIR` - universal. where the containers store their configuration data (aka Volume)
+- `DIR_CONFIG` - universal. where the containers store their configuration data (aka Volume)
 
 ## Backups
-- If needed, standard backup of CONFIGDIR. The vast majority of content is provided at run time by each *docker-compose*
+- If needed, standard backup of DIR_CONFIG. The vast majority of content is provided at run time by each *docker-compose*
