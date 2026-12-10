@@ -1,0 +1,68 @@
+name: "backups"
+
+####################
+# Templates
+####################
+
+x-security-defaults: &secure-profile
+  cap_drop:
+    - ALL #If your container needs to bind to a privileged port under 1024 (like port 80), dropping all capabilities might break it.
+  #read_only: true # If an attacker gains access to your container, they cannot download a malicious script, modify your source code, or replace system binaries because the disk is strictly write-protected.
+  security_opt:
+    - no-new-privileges=true # processes inside the container can ever gain new privileges via SUID/SGID binaries
+  tmpfs:
+    - /tmp:noexec,nosuid,size=128m
+  
+####################
+# Services
+####################
+
+services:
+  databasus:
+    container_name: databasus
+    image: ghcr.io/databasus/databasus:latest
+
+    <<: [*secure-profile]
+
+    cap_add:
+      - CHOWN
+      - DAC_OVERRIDE
+      - FOWNER
+      - SETGID
+      - SETUID
+
+    networks:
+      - backup_database
+
+    ports:
+      - ${PORT_DATABASUS}:4005
+
+    environment:
+      PUID: ${PUID_DATABASUS}
+      PGID: ${PGID_DOCKER}
+
+    labels:
+      - homepage.group=System
+      - homepage.name=Databasus
+      - homepage.description=Database backups
+      - homepage.icon=databasus
+      - homepage.href=http://${SERVER_URL}:${PORT_DATABASUS}
+      - homepage.weight=400
+      - dockpeek.tags=db,backups
+
+    volumes:
+      - ${DIR_DB}/databasus:/databasus-data/pgdata # Databasus runs an embedded PostgreSQL instance inside the container to store user accounts, schedules, backup history, and encrypted credentials.
+      - ${DIR_BACKUPS}/databasus:/databasus-data/backups #When using the default local storage destination, resulting backup archives are written to this subdirectory
+      - ${DIR_BACKUPS}/databasus:/mnt/backups # Redundant, but clearer option to set within databasus
+      - ${DIR_CACHE}/databasus:/databasus-data/temp # Active dumps and WAL files are staged here during compression and encryption before moving to their final storage destination
+
+      #  By default, Databasus automatically backs up its own internal database to every configured backup storage destination. Because those self-backups are encrypted using /databasus-data/secret.key, ensure your /path/to/config directory is backed up separately so you never lose the master key.
+      - ${DIR_CONFIG}/databasus:/databasus-data # The instance automatically generates and stores its AES-256-GCM master encryption key directly in the root of the data folder. Databasus stores application configuration inside its embedded PostgreSQL database rather than in static config files
+
+
+    restart: unless-stopped
+
+networks:
+  backup_database:
+    name: backup_database
+    external: true # Create once via: docker network create backup_database
