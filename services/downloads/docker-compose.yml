@@ -36,6 +36,7 @@ services:
       #VPN_PORT_FORWARDING_DOWN_COMMAND: /bin/sh -c 'wget -O- --retry-connrefused --post-data "json={\"listen_port\":0,\"current_network_interface\":\"lo"}" http://127.0.0.1:8080/api/v2/app/setPreferences 2>&1'
 
     ports:
+      - ${PORT_DISPATCHARR_UI}:9191
       - ${PORT_GLUETUN_CONTROL}:8000
       - ${PORT_LIDARR_UI}:8686
       - ${PORT_PROWLARR_UI}:9696
@@ -56,7 +57,7 @@ services:
       - dockpeek.tags=vpn
 
     volumes:
-      - ${CONFIGDIR}/gluetun:/gluetun
+      - ${DIR_CONFIG}/gluetun:/gluetun
     
     restart: unless-stopped
 
@@ -89,7 +90,7 @@ services:
       - dockpeek.tags=vpn
       
     volumes:
-      - ${CONFIGDIR}/prowlarr:/config
+      - ${DIR_CONFIG}/prowlarr:/config
 
     deploy:
       resources:
@@ -129,8 +130,8 @@ services:
       - dockpeek.tags=vpn
 
     volumes:
-        - ${CONFIGDIR}/qbt:/config
-        - ${DOWNLOADDIR}:/data/downloads
+      - ${DIR_CONFIG}/qbt:/config
+      - ${DIR_DOWNLOADS}:/data/downloads
     
     deploy:
       resources:
@@ -174,8 +175,8 @@ services:
 
     volumes:
       - /etc/localtime:/etc/localtime:ro
-      - ${CONFIGDIR}/lidarr:/config
-      - ${DATADIR}:/data
+      - ${DIR_CONFIG}/lidarr:/config
+      - ${DIR_DATA}:/data
     
     deploy:
       resources:
@@ -214,9 +215,9 @@ services:
       - dockpeek.tags=vpn
 
     volumes:
-        - /etc/localtime:/etc/localtime:ro
-        - ${CONFIGDIR}/radarr3:/config
-        - ${DATADIR}:/data
+      - /etc/localtime:/etc/localtime:ro
+      - ${DIR_CONFIG}/radarr3:/config
+      - ${DIR_DATA}:/data
     
     deploy:
       resources:
@@ -255,9 +256,9 @@ services:
       - dockpeek.tags=vpn
 
     volumes:
-        - /etc/localtime:/etc/localtime:ro
-        - ${CONFIGDIR}/sonarr:/config
-        - ${DATADIR}:/data
+      - /etc/localtime:/etc/localtime:ro
+      - ${DIR_CONFIG}/sonarr:/config
+      - ${DIR_DATA}:/data
     
     deploy:
       resources:
@@ -285,9 +286,9 @@ services:
       - homepage.weight=800
 
     volumes:
-        - /etc/localtime:/etc/localtime:ro
-        - ${CONFIGDIR}/podgrab:/config
-        - ${MEDIADIR}/podcasts:/assets
+      - /etc/localtime:/etc/localtime:ro
+      - ${DIR_CONFIG}/podgrab:/config
+      - ${DIR_MEDIA}/podcasts:/assets
 
     deploy:
       resources:
@@ -323,7 +324,7 @@ services:
 
 
     volumes:
-      - ${DOWNLOADDIR}/youtube:/downloads
+      - ${DIR_DOWNLOADS}/youtube:/downloads
 
     restart: unless-stopped
 
@@ -398,7 +399,7 @@ services:
       - homepage.name=Dispatcharr
       - homepage.icon=dispatcharr
       - homepage.weight=1001
-      - homepage.href=http://${SERVER_URL}:9191/web/
+      - homepage.href=http://${SERVER_URL}:${PORT_DISPATCHARR_UI}/web/
       - dockpeek.ports=9191
       - dockpeek.tags=vpn,sys_nice
 

@@ -28,7 +28,8 @@
 
 
 ### Data and Backups
-~~- `CONFIGDIR` - universal. where the containers store their configuration data (aka Volume)~~
+- `DIR_CONFIG` - universal. where the containers store their configuration data (aka Volume)
+- `DIR_DB` 
 
 ## Backups
 - Not necessary

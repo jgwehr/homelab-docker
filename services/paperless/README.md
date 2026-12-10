@@ -24,7 +24,7 @@
 - `EXTERNAL_PAPERLESS` - for reverse proxy
 
 ### Secrets
-See Docker documentation or `/<repo-root>/scripts/docker_secret_writer.sh` for help creating Docker Secrets
+See Docker documentation or `/<repo-root>/scripts/create-docker-secret.sh` for help creating Docker Secrets
 - Create a docker secret for Paperless: `PAPERLESS_SECRETKEY`
 - Create docker secrets for MariaDB: `PAPERLESS_DB_PASSWORD` `PAPERLESS_DB_ROOT_PASSWORD`
 - Once you've started Paperless, created an API user with minimal access to provide to Homepage: `HOMEPAGE_PAPERLESS_USERNAME` and `HOMEPAGE_PAPERLESS_PASSWORD`
