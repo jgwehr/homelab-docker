@@ -12,10 +12,15 @@ services:
 
     depends_on:
       paperless_db:
-        condition: service_healthy
+        condition: service_started
         restart: true
       paperless_broker:
         condition: service_started
+        restart: true
+
+    secrets:
+      - PAPERLESS_SECRETKEY
+      - PAPERLESS_DB_PASSWORD
 
     networks:
       - caddy-net
@@ -30,7 +35,7 @@ services:
       USERMAP_GID: ${PGID}
       PAPERLESS_TIME_ZONE: ${TZ}
       PAPERLESS_OCR_LANGUAGE: 'eng'
-      PAPERLESS_SECRET_KEY: ${PAPERLESS_SECRETKEY}
+      PAPERLESS_SECRET_KEY_FILE: /run/secrets/PAPERLESS_SECRETKEY
       PAPERLESS_DATE_ORDER: MDY
       PAPERLESS_CONSUMER_RECURSIVE: true
 
@@ -39,13 +44,15 @@ services:
 
       PAPERLESS_REDIS: redis://paperless_broker:6379
 
+      PAPERLESS_DBENGINE: mariadb
       PAPERLESS_DBHOST: paperless_db
+      PAPERLESS_DBPORT: 3306
       PAPERLESS_DBNAME: ${PAPERLESS_DB_NAME}
       PAPERLESS_DBUSER: ${PAPERLESS_DB_USER}
-      PAPERLESS_DBPASS: ${PAPERLESS_DB_PASSWORD}
+      PAPERLESS_DBPASS_FILE: /run/secrets/PAPERLESS_DB_PASSWORD
 
       PAPERLESS_CSRF_TRUSTED_ORIGINS: https://${EXTERNAL_PAPERLESS}.${DOMAIN} # defined in the Caddyfile
-      PAPERLESS_ALLOWED_HOSTS: ${EXTERNAL_PAPERLESS}.${DOMAIN},192.168.1.203
+      PAPERLESS_ALLOWED_HOSTS: ${EXTERNAL_PAPERLESS}.${DOMAIN},${SERVER_URL}
       PAPERLESS_CORS_ALLOWED_ORIGINS: https://${EXTERNAL_PAPERLESS}.${DOMAIN}
 
       # App Behavior
@@ -56,7 +63,7 @@ services:
       PAPERLESS_APPS: "allauth.socialaccount.providers.openid_connect"
       PAPERLESS_SOCIALACCOUNT_PROVIDERS: '{"openid_connect": {"APPS": [{"provider_id": "oidc","name": "${VOIDAUTH_NAME}","client_id": "${PAPERLESS_OIDC_CLIENT_ID}","secret": "${PAPERLESS_OIDC_CLIENT_SECRET}","settings": { "server_url": "https://${EXTERNAL_VOIDAUTH}.${DOMAIN}/oidc/.well-known/openid-configuration"}}]}}'
       PAPERLESS_SOCIALACCOUNT_ALLOW_SIGNUPS: false
-      PAPERLESS_SOCIAL_AUTO_SIGNUP: false
+      PAPERLESS_SOCIAL_AUTO_SIGNUP: true
 
       # AI
       PAPERLESS_AI_ENABLED: true
@@ -101,19 +108,19 @@ services:
 
   paperless_broker:
     container_name: paperless_broker
-    image: redis:alpine
+    image: ghcr.io/valkey-io/valkey:9-alpine
 
     networks:
       - paperless-net
 
     labels:
       - homepage.group=Brokers
-      - homepage.name=Paperless | Redis
-      - homepage.icon=redis
+      - homepage.name=Paperless | Valkey
+      - homepage.icon=valkey
       - homepage.weight=850
 
     volumes:
-      - ${DBDIR}/paperless-redis:/data
+      - ${DIR_DB}/paperless_broker:/data
 
     deploy:
         resources:
@@ -124,40 +131,35 @@ services:
 
   paperless_db:
     container_name: paperless_db
-    image: postgres:15.4-alpine
+    image: docker.io/library/mariadb:12
 
     networks:
       - paperless-net
       - backup_database
 
+    secrets:
+      - PAPERLESS_DB_ROOT_PASSWORD
+      - PAPERLESS_DB_PASSWORD
+
     environment:
-      POSTGRES_DB: ${PAPERLESS_DB_NAME}
-      POSTGRES_USER: ${PAPERLESS_DB_USER}
-      POSTGRES_PASSWORD: ${PAPERLESS_DB_PASSWORD}
+      PUID: ${PUID}
+      PGID: ${PGID}
+      TZ: ${TZ}
+
+      MARIADB_DATABASE: ${PAPERLESS_DB_NAME}
+      MARIADB_USER: ${PAPERLESS_DB_USER}
+      MARIADB_PASSWORD_FILE: /run/secrets/PAPERLESS_DB_PASSWORD
+      MARIADB_ROOT_PASSWORD_FILE: /run/secrets/PAPERLESS_DB_ROOT_PASSWORD
 
     labels:
       - homepage.group=Databases
-      - homepage.name=Paperless | Postgres DB
-      - homepage.icon=postgres
+      - homepage.name=Paperless | MariaDB
+      - homepage.icon=mariadb
       - homepage.weight=800
-      - dockpeek.tags=pinned,db
+      - dockpeek.tags=db,pinned
 
     volumes:
-      - ${DBDIR}/paperless-postgres:/var/lib/postgresql/data
-
-    healthcheck:
-      interval: 360s
-      retries: 10
-      start_period: 30s
-      test:
-        - CMD
-        - pg_isready
-        - '-q'
-        - '-d'
-        - ${PAPERLESS_DB_NAME}
-        - '-U'
-        - ${PAPERLESS_DB_USER}
-      timeout: 45s
+      - ${DIR_DB}/paperless_database:/var/lib/mysql
       
     deploy:
       resources:
@@ -178,3 +180,11 @@ networks:
   backup_database:
     name: backup_database
     external: true
+
+secrets:
+  PAPERLESS_DB_ROOT_PASSWORD:
+    file: ${DIR_SECRETS}/paperless/PAPERLESS_DB_ROOT_PASSWORD.txt
+  PAPERLESS_DB_PASSWORD:
+    file: ${DIR_SECRETS}/paperless/PAPERLESS_DB_PASSWORD.txt
+  PAPERLESS_SECRETKEY:
+    file: ${DIR_SECRETS}/paperless/PAPERLESS_SECRETKEY.txt

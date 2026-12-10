@@ -39,13 +39,6 @@ labels:
 ---
 source: docker
 container_name:
- - paperless
-labels:
-  type: paperless-ngx
-
----
-source: docker
-container_name:
  - paperless_db
  - tandoor_db
  - immich_postrgres
@@ -53,14 +46,6 @@ container_name:
  - databasus
 labels:
   type: postgres
-
----
-source: docker
-container_name:
- - grimmory_db
- - pricebuddy-db
-labels:
-  type: mariadb
 
 ---
 source: docker
