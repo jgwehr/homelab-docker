@@ -8,7 +8,7 @@ services:
 
   crowdsec:
     container_name: crowdsec
-    image: ghcr.io/crowdsecurity/crowdsec:v1.7.8
+    image: ghcr.io/crowdsecurity/crowdsec:v1.8.3-debian # -debian is needed for journald
     
     networks:
       - caddy-net # provides access for the reverse proxy
@@ -21,7 +21,28 @@ services:
     environment:
       TZ: ${TZ}
       GID: ${PGID}
-      COLLECTIONS: "crowdsecurity/linux crowdsecurity/caddy crowdsecurity/linux-lpe crowdsecurity/appsec-generic-rules crowdsecurity/appsec-crs timokoessler/uptime-kuma LePresidente/jellyseerr LePresidente/jellyfin crowdsecurity/home-assistant gauth-fr/immich crowdsecurity/pgsql crowdsecurity/mariadb andreasbrett/paperless-ngx crowdsecurity/endlessh schiz0phr3ne/sonarr schiz0phr3ne/radarr schiz0phr3ne/prowlarr"
+      COLLECTIONS: >-
+        andreasbrett/paperless-ngx
+        crowdsecurity/appsec-crs
+        crowdsecurity/appsec-generic-rules
+        crowdsecurity/caddy
+        crowdsecurity/endlessh
+        crowdsecurity/home-assistant
+        crowdsecurity/linux
+        crowdsecurity/linux-lpe
+        crowdsecurity/mariadb
+        crowdsecurity/pgsql 
+        crowdsecurity/sshd
+        gauth-fr/immich
+        LePresidente/jellyfin
+        LePresidente/jellyseerr
+        schiz0phr3ne/prowlarr
+        schiz0phr3ne/radarr
+        schiz0phr3ne/sonarr
+        timokoessler/uptime-kuma
+        aidalinfo/couchdb
+        crowdsecurity/unifi
+        gilbsgilbs/qbittorrent
       DOCKER_HOST: tcp://socky_proxy:${PORT_SOCKY_PROXY} # redirects socket to the proxy. Needed for the config.yaml direction to scan other docker containers
 
     volumes:
@@ -35,6 +56,7 @@ services:
       - /var/log/auth.log:/var/log/auth.log:ro #linux-lpe
       - /var/log/kern.log:/var/log/kern.log:ro #linux-lpe
       - /var/log/syslog.log:/logs/syslog.log:ro
+      - /var/log/journal:/run/log/journal:ro
   
     labels:
       - homepage.group=Wild West
