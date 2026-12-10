@@ -128,6 +128,7 @@ services:
 
     networks:
       - paperless-net
+      - backup_database
 
     environment:
       POSTGRES_DB: ${PAPERLESS_DB_NAME}
@@ -174,15 +175,6 @@ networks:
   ai-net:
     name: ai-net
     external: true
-
-
-####################
-# Templates
-####################
-
-x-security-defaults: &secure-profile
-  cap_drop:
-    - ALL #If your container needs to bind to a privileged port under 1024 (like port 80), dropping all capabilities might break it.
-  read_only: true # If an attacker gains access to your container, they cannot download a malicious script, modify your source code, or replace system binaries because the disk is strictly write-protected.
-  security_opt:
-    - no-new-privileges=true # processes inside the container can ever gain new privileges via SUID/SGID binaries
+  backup_database:
+    name: backup_database
+    external: true

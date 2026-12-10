@@ -50,6 +50,7 @@ container_name:
  - tandoor_db
  - immich_postrgres
  - voidauth_db
+ - databasus
 labels:
   type: postgres
 
