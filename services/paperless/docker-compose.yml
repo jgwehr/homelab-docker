@@ -83,12 +83,12 @@ services:
       - homepage.widget.url=http://${SERVER_URL}:${PORT_PAPERLESS}
       - homepage.widget.username=${HOMEPAGE_PAPERLESS_USERNAME}
       - homepage.widget.password=${HOMEPAGE_PAPERLESS_PASSWORD}
-      - dockpeek.tags=samba,oidc,ai
+      - dockpeek.tags=samba,oidc,ai,pinned
 
     volumes:
-      - ${CONFIGDIR}/paperless:/usr/src/paperless/data
+      - ${DIR_CONFIG}/paperless:/usr/src/paperless/data
       - ${DIR_DOCUMENT}/paperless:/usr/src/paperless/media
-      - ${BACKUPDIR}/paperless:/usr/src/paperless/export # used for backup/exporting documents via paperless document_exporter
+      - ${DIR_BACKUPS}/paperless:/usr/src/paperless/export # used for backup/exporting documents via paperless document_exporter
       - ${PAPERLESS_CONSUMEDIR}:/usr/src/paperless/consume
 
     healthcheck:

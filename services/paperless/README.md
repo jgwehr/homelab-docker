@@ -1,8 +1,8 @@
 ## Included projects
 
 - https://github.com/paperless-ngx/paperless-ngx
-- https://github.com/docker-library/postgres
-- https://github.com/docker-library/redis
+- https://github.com/valkey-io/valkey-container
+- https://github.com/MariaDB/server
 
 ## Dependencies
 
@@ -16,34 +16,39 @@
 
 
 ### Ports
-
 - `PORT_PAPERLESS`
 
 ### URLs
 - `SERVER_URL` - universal. your internal url
+- `DOMAIN` - universal. your external url
+- `EXTERNAL_PAPERLESS` - for reverse proxy
 
 ### Secrets
-- Create a secure key for Paperless: `PAPERLESS_SECRETKEY`
-- Once you've started Paperless, you may want to provide your user's credentials to Homepage: `HOMEPAGE_PAPERLESS_USERNAME` and `HOMEPAGE_PAPERLESS_PASSWORD`
+See Docker documentation or `/<repo-root>/scripts/docker_secret_writer.sh` for help creating Docker Secrets
+- Create a docker secret for Paperless: `PAPERLESS_SECRETKEY`
+- Create docker secrets for MariaDB: `PAPERLESS_DB_PASSWORD` `PAPERLESS_DB_ROOT_PASSWORD`
+- Once you've started Paperless, created an API user with minimal access to provide to Homepage: `HOMEPAGE_PAPERLESS_USERNAME` and `HOMEPAGE_PAPERLESS_PASSWORD`
 
 ### Databases
-- Redis is set up to be plug and play
-- PostGres database name: `PAPERLESS_DB_NAME`
-- PostGres database user: `PAPERLESS_DB_USER`
-- PostGres database password: `PAPERLESS_DB_PASSWORD`
+- Valkey is set up to be plug and play
+- MariaDB database name: `PAPERLESS_DB_NAME`
+- MariaDB database user: `PAPERLESS_DB_USER`
+- MariaDB database password: `PAPERLESS_DB_PASSWORD`
 
 ### Single Sign-On
 Standard OIDC
 - My stack is dependent on VoidAuth via the /authentication/ service
 - After creating a new OIDC App, copy and paste the Client ID and Secret to `PAPERLESS_OIDC_CLIENT_ID` and `PAPERLESS_OIDC_CLIENT_SECRET`
 - The redirect URI for Paperless is `<your_domain>/api/auth/callback/oidc`
+- `VOIDAUTH_NAME`
 
 ### Data and Backups
 - `CONFIGDIR` - universal. where the containers store their configuration data (aka Volume)
 - `PAPERLESS_CONSUMEDIR` - this is where you'd configure SAMBA to allow network access to. Files placed in this directory are consumed, and moved, by paperless
-- `BACKUPDIR` - Document export commands go here
+- `DIR_BACKUPS` - Document export commands go here
 - `DIR_STATIC` - uploaded documents go here
-- `DBDIR` - Redis and Postgres store their data here
+- `DIR_DB` - Redis and MariaDB store their data here
+- `DIR_SECRETS` - Docker Secrets
 
 
 ## Backups
