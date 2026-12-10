@@ -1,0 +1,15 @@
+source: journalctl
+journalctl_filter:
+  - "CONTAINER_NAME=mariadb"
+labels:
+  type: mariadb
+
+---
+
+source: docker
+container_name:
+ - grimmory_db
+ - pricebuddy-db
+ - paperless_db
+labels:
+  type: mariadb

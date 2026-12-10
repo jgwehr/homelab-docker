@@ -28,8 +28,8 @@ chmod -R 755 /srv/docker/pihole-unbound
 
 ### Files
 #### Unbound
-1. Copy `./configtemplates/unbound/unbound.conf` to your config directory for unbound `${CONFIGDIR}/pihole-unbound/unbound` (eg. **/srv/docker/pihole-unbound/unbound/unbound.conf**)
-1. Copy `./configtemplates/unbound/unbound.conf.d` to your config directory for unbound `${CONFIGDIR}/pihole-unbound/unbound` (eg. **/srv/docker/pihole-unbound/unbound/unbound.conf.d**)
+1. Copy `./configtemplates/unbound/unbound.conf` to your config directory for unbound `${DIR_CONFIG}/pihole-unbound/unbound` (eg. **/srv/docker/pihole-unbound/unbound/unbound.conf**)
+1. Copy `./configtemplates/unbound/unbound.conf.d` to your config directory for unbound `${DIR_CONFIG}/pihole-unbound/unbound` (eg. **/srv/docker/pihole-unbound/unbound/unbound.conf.d**)
 
 
 
@@ -60,7 +60,7 @@ This is only needed if you're running two or more Pi-Holes. And, it's only neede
 1. Then, test for a **success** response: `dig dnssec.works @127.0.0.1 -p 5053`
 
 ### Data and Backups
-- `CONFIGDIR` - universal. where the containers store their configuration data (aka Volume)
+- `DIR_CONFIG` - universal. where the containers store their configuration data (aka Volume)
 
 ## Backups
 - Use Pi-hole's Teleport feature

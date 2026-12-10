@@ -46,7 +46,7 @@ services:
       - dockpeek.tags=pinned,db,oidc
 
     volumes:
-      - ${CONFIGDIR}/voidauth:/app/config
+      - ${DIR_CONFIG}/voidauth:/app/config
       #- /var/run/docker.sock:/var/run/docker.sock:ro - # Only required for declaring OIDC Apps via docker labels (see OIDC-Setup documentation)
 
     deploy:

@@ -14,7 +14,7 @@
 ## Environment and Configuration
 
 ### Files
-1. Copy `./configtemplates/scrutiny/scrutiny.yaml` to your config directory for Scrutiny `${CONFIGDIR}/scrutiny/scrutiny.yaml`
+1. Copy `./configtemplates/scrutiny/scrutiny.yaml` to your config directory for Scrutiny `${DIR_CONFIG}/scrutiny/scrutiny.yaml`
 
 ### Ports
 
@@ -42,14 +42,14 @@
 - `SPEEDTEST_SCHEDULE` - Provide a CRON expression. I don't understand why this was moved from the UI to environment variables...
 - `SPEEDTEST_SERVERS` - Another confounding change. Rather than auto selection, you must again start the container first before setting its environment. Use `cd app/www && php artisan app:ookla-list-servers` within the Container's shell. Select some ids and concatenate them with comma: "1111,2222"
 
-- `${CONFIGDIR}/scrutiny/scrutiny.yaml` - Refer to Scrutiny's instructions.
+- `${DIR_CONFIG}/scrutiny/scrutiny.yaml` - Refer to Scrutiny's instructions.
 
 
 ### Data and Backups
-- `CONFIGDIR` - universal. where the containers store their configuration data (aka Volume)
+- `DIR_CONFIG` - universal. where the containers store their configuration data (aka Volume)
 - `DBDIR` - universal. where databases store their... databases. 
 - Each harddisk should be shared to Scrutiny via `devices` (eg. /dev/sda)
 
 
 ## Backups
-- If needed, standard backup of CONFIGDIR
+- If needed, standard backup of DIR_CONFIG

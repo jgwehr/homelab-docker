@@ -10,9 +10,6 @@ services:
     image: ghcr.io/dockpeek/dockpeek:latest
     container_name: dockpeek
 
-    depends_on:
-      - socky_proxy_startstop
-
     environment:
       SECRET_KEY: ${DOCKPEEK_TOKEN}
       USERNAME: ${DOCKPEEK_ADMIN_USER}
@@ -66,7 +63,7 @@ services:
 
     volumes:
       - /etc/localtime:/etc/localtime:ro
-      - ${CONFIGDIR}/dozzle:/data
+      - ${DIR_CONFIG}/dozzle:/data
 
     deploy:
       resources:
@@ -102,8 +99,8 @@ services:
     
     volumes:
       - /run/udev:/run/udev:ro
-      - ${CONFIGDIR}/scrutiny/smart_drivedb.h:/etc/smart_drivedb.h:z,ro
-      - ${CONFIGDIR}/scrutiny:/opt/scrutiny/config
+      - ${DIR_CONFIG}/scrutiny/smart_drivedb.h:/etc/smart_drivedb.h:z,ro
+      - ${DIR_CONFIG}/scrutiny:/opt/scrutiny/config
       - ${DBDIR}/scrutiny:/opt/scrutiny/influxdb
 
     cap_add:
@@ -148,7 +145,7 @@ services:
       - dockpeek.tags=infra
 
     volumes:
-      - ${CONFIGDIR}/speedtest-tracker:/config
+      - ${DIR_CONFIG}/speedtest-tracker:/config
 
     deploy:
       resources:
@@ -177,7 +174,7 @@ services:
       - dockpeek.tags=infra
 
     volumes:
-      - ${CONFIGDIR}/uptime-kuma:/app/data
+      - ${DIR_CONFIG}/uptime-kuma:/app/data
     
     deploy:
       resources:

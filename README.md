@@ -32,7 +32,7 @@ The following apps / technologies are grouped into `./services/`.
 | media-request |  | <img src="https://cdn.jsdelivr.net/gh/selfhst/icons@main/png/jellyseerr.png" width="32" alt="Jellyseerr" /> Jellyseerr |
 | media-streaming |  | <img src="https://cdn.jsdelivr.net/gh/selfhst/icons@main/png/jellyfin.png" width="32" alt="Jellyfin" /> Jellyfin <img src="https://cdn.jsdelivr.net/gh/selfhst/icons@main/png/sponsorblock.png" width="32" alt="iSponsorBlockTV" /> iSponsorBlockTV|
 | monitor |  | <img src="https://cdn.jsdelivr.net/gh/selfhst/icons@main/png/dockpeek.png" width="32" alt="Dockpeek" /> Dockpeek <img src="https://cdn.jsdelivr.net/gh/selfhst/icons@main/png/dozzle.png" width="32" alt="Dozzle" /> Dozzle <img src="https://cdn.jsdelivr.net/gh/selfhst/icons@main/png/scrutiny.png" width="32" alt="Scrutiny" /> Scrutiny <img src="https://cdn.jsdelivr.net/gh/selfhst/icons@main/png/speedtest-tracker.png" width="32" alt="Speedtest Tracker" /> Speedtest Tracker <img src="https://cdn.jsdelivr.net/gh/selfhst/icons@main/png/uptime-kuma.png" width="32" alt="Uptime Kuma" /> Uptime Kuma |
-| paperless |  | <img src="https://cdn.jsdelivr.net/gh/selfhst/icons@main/png/paperless-ngx.png" width="32" alt="Paperless ngx" /> Paperless-ngx <img src="https://cdn.jsdelivr.net/gh/selfhst/icons@main/png/postgresql.png" width="32" alt="PostGres" /> PostGres <img src="https://cdn.jsdelivr.net/gh/selfhst/icons@main/png/redis.png" width="32" alt="Redis"> Redis |
+| paperless |  | <img src="https://cdn.jsdelivr.net/gh/selfhst/icons@main/png/paperless-ngx.png" width="32" alt="Paperless ngx" /> Paperless-ngx <img src="https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/png/mariadb.png" width="32" alt="MariaDB" /> MariaDB <img src="https://cdn.jsdelivr.net/gh/selfhst/icons@main/png/valkey.png" width="32" alt="Valkey"> Valkey |
 | public | Reverse Proxy and DDNS | <img src="https://cdn.jsdelivr.net/gh/selfhst/icons@main/png/caddy.png" width="32" alt="Caddy" /> Caddy <img src="https://cdn.jsdelivr.net/gh/selfhst/icons@main/png/duckdns.png" width="32" alt="DuckDNS" /> DuckDNS |
 | recipes |  | <img src="https://cdn.jsdelivr.net/gh/selfhst/icons@main/png/tandoor-recipes.png" width="32" alt="Tandoor Recipes" /> Tandoor Recipes <img src="https://cdn.jsdelivr.net/gh/selfhst/icons@main/png/postgresql.png" width="32" alt="PostGres" /> PostGres |
 | security | Run this if you're running `public` | <img src="https://cdn.jsdelivr.net/gh/selfhst/icons@main/png/crowdsec.png" width="32" alt="CrowdSec" /> CrowdSec <img src="https://cdn.jsdelivr.net/gh/selfhst/icons@main/png/endless.png" width="32" alt="Endlessh" /> Endlessh |
@@ -87,12 +87,19 @@ Recommendations via *[multiple docker files](https://nickjanetakis.com/blog/dock
 │        └── .env (the master .env file. Each Service symlinks to this)
 ├── /srv/
 │  ├── docker/ (for container's configurations)
+│  |  └── container1/
+│  ├── _dockersecrets/ (for docker secrets)
+│  |  └── container1/
 │  ├── cache/
 │  └── logs/
 └── /mnt/storage/
    ├── ai-models/
+   ├── backups/
+   |  └── container1/
    ├── db/
+   |  └── container1/
    ├── documents/
+   |  └── container1/
    ├── downloads/
    │  ├── audiobooks/
    │  ├── movies/
@@ -126,8 +133,6 @@ Please review this script before running it. It is a **work in progress and may 
 TBD - this may vary based on your existing file system, user provisions, and/or usage of mergerfs or similar tools.
 Recursively own the /mnt/storage directory
 `chown -R $USER:docker /mnt/storage` (the `docker` group is available after Docker installation steps)
-`chmod -R a=,a+rX,u+w,g+w /mnt/storage`
-* tbd: change permission to underlying disks eg. /mnt/disk1
 
 
 ### Docker Compose (and needed files)

@@ -12,7 +12,7 @@
 ## Environment and Configuration
 
 ### Files
-1. `services\gloomhaven\configtemplates\ghs\application.properties` should be copied to your configuration volume (`${CONFIGDIR}`/ghs). The GHS Server mounts this file for additional configuration.
+1. `services\gloomhaven\configtemplates\ghs\application.properties` should be copied to your configuration volume (`${DIR_CONFIG}`/ghs). The GHS Server mounts this file for additional configuration.
 1. Consider modifying the Caddyfile for your prefered external sub-domain. Must match `EXTERNAL_GHS`
 
 ### Ports
@@ -25,7 +25,7 @@
 - `DOMAIN` - universal. your public facing domain name
 
 ### Data and Backups
-- `CONFIGDIR` - universal. where the containers store their configuration data (aka Volume)
+- `DIR_CONFIG` - universal. where the containers store their configuration data (aka Volume)
 
 ### Local Only
 - Remove/Comment the Caddy-net Network
@@ -33,4 +33,4 @@
 
 ## Backups
 - This can be done per user from the web interface
-- Alternatively, all incremental backups are available via the `CONFIGDIR`
+- Alternatively, all incremental backups are available via the `DIR_CONFIG`

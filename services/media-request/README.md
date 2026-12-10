@@ -11,8 +11,8 @@
 ## Environment and Configuration
 
 ### Files
-1. Copy `./configtemplates/pihole/resolv.conf` to your config directory for pihole `${CONFIGDIR}/pihole/resolv.conf`
-1. Copy all files in `./configtemplates/unbound` to your config directory for unbound `${CONFIGDIR}/unbound`
+1. Copy `./configtemplates/pihole/resolv.conf` to your config directory for pihole `${DIR_CONFIG}/pihole/resolv.conf`
+1. Copy all files in `./configtemplates/unbound` to your config directory for unbound `${DIR_CONFIG}/unbound`
 
 
 
@@ -30,6 +30,6 @@
 
 
 ### Data and Backups
-- `CONFIGDIR` - universal. where the containers store their configuration data (aka Volume)
+- `DIR_CONFIG` - universal. where the containers store their configuration data (aka Volume)
 
 ## Backups

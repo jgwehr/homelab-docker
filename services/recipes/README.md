@@ -37,7 +37,7 @@ Standard OIDC
 - The redirect URI for Tandoor is `<your_domain>/*`
 
 ### Data and Backups
-- `CONFIGDIR` - universal. where the containers store their configuration data (aka Volume)
+- `DIR_CONFIG` - universal. where the containers store their configuration data (aka Volume)
 - `DBDIR` - universal. where the containers store their databases
 - `DIR_STATIC` - universal. Tandoor will store uploaded images here
 

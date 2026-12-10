@@ -38,7 +38,7 @@
 
 
 ### Data and Backups
-- `CONFIGDIR` - universal. where the containers store their configuration data (aka Volume)
+- `DIR_CONFIG` - universal. where the containers store their configuration data (aka Volume)
 - `LOGDIR` - universal. where the containers store their log data
 - `DIR_STATIC` - uploaded documents go here
 

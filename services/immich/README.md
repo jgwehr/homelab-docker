@@ -23,9 +23,9 @@
 - `SERVER_URL` 
 
 ### Data and Backups
-- `CONFIGDIR` - universal. where the containers store their configuration data (aka Volume)
-- `MEDIADIR` - universal. where media files (including downloads) are organized
-- `DOWNLOADDIR` universal. Some apps will create content here and move/link to `MEDIADIR`. This isn't required. It's up to you (and the apps themselves) how sub directories are organized. For example, Podgrab will always go straight to `MEDIADIR` because it will only ever manage Podcasts. Metube's first stop is `DOWNLOADDIR`, though, as it can create different *kinds* of media. The *arr stack uses `DOWNLOADDIR` for different reasons: integration with qBittorrent *and* library management.
+- `DIR_CONFIG` - universal. where the containers store their configuration data (aka Volume)
+- `DIR_MEDIA` - universal. where media files (including downloads) are organized
+- `DIR_DOWNLOADS` universal. Some apps will create content here and move/link to `DIR_MEDIA`. This isn't required. It's up to you (and the apps themselves) how sub directories are organized. For example, Podgrab will always go straight to `DIR_MEDIA` because it will only ever manage Podcasts. Metube's first stop is `DIR_DOWNLOADS`, though, as it can create different *kinds* of media. The *arr stack uses `DIR_DOWNLOADS` for different reasons: integration with qBittorrent *and* library management.
 - `DBDIR` - Databases
 - `DIR_PHOTOS` - Uploaded photos. I have these stored on mirrored ZFS drives
 - `DIR_PHOTOS_THUMBS` - generated thumbnails will be stored here. I recommend an SSD for fast browsing
