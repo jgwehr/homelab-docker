@@ -47,7 +47,7 @@ services:
       - homepage.description=Database backups
       - homepage.icon=databasus
       - homepage.href=http://${SERVER_URL}:${PORT_DATABASUS}
-      - homepage.weight=400
+      - homepage.weight=100
       - dockpeek.tags=db,backups
 
     volumes:
