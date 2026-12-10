@@ -219,7 +219,7 @@ ghs-server.{$DOMAIN} {
   import headers
   import main
 
-  reverse_proxy jellyseerr:5055
+  reverse_proxy seerr:5055
 }
 
 {$EXTERNAL_STATUS}.{$DOMAIN} {

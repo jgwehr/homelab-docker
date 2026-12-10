@@ -41,7 +41,7 @@ services:
       - homepage.name=VoidAuth
       - homepage.icon=https://cdn.jsdelivr.net/gh/selfhst/icons@main/png/voidauth.png
       - homepage.href=https://${EXTERNAL_VOIDAUTH}.${DOMAIN}
-      - homepage.description=Self-hosted OpenID Connect Provider (OP) for your home lab
+      - homepage.description=Self-hosted OpenID Connect Provider
       #- homepage.weight=810
       - dockpeek.tags=pinned,db,oidc
 

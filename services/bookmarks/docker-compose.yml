@@ -122,7 +122,7 @@ services:
           memory: 512M
     restart: unless-stopped
 
-  kkarakeep-meilisearch:
+  karakeep-meilisearch:
     image: getmeili/meilisearch:v1.41.0
     container_name: karakeep-meilisearch
 

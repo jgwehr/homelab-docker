@@ -84,9 +84,6 @@ services:
       - homepage.icon=prowlarr
       - homepage.href=http://${SERVER_URL}:${PORT_PROWLARR_UI}
       - homepage.weight=1000
-      - homepage.widget.type=prowlarr
-      - homepage.widget.url=http://${SERVER_URL}:${PORT_PROWLARR_UI}
-      - homepage.widget.key=${HOMEPAGE_PROWLARR_API}
       - dockpeek.tags=vpn
       
     volumes:
