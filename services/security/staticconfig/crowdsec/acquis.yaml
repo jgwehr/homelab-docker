@@ -39,17 +39,6 @@ labels:
 ---
 source: docker
 container_name:
- - paperless_db
- - tandoor_db
- - immich_postrgres
- - voidauth_db
- - databasus
-labels:
-  type: postgres
-
----
-source: docker
-container_name:
  - endlessh
 labels:
   type: endlessh

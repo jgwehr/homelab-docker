@@ -22,6 +22,7 @@ services:
       TZ: ${TZ}
       GID: ${PGID}
       COLLECTIONS: >-
+        aidalinfo/couchdb
         andreasbrett/paperless-ngx
         crowdsecurity/appsec-crs
         crowdsecurity/appsec-generic-rules
@@ -33,20 +34,19 @@ services:
         crowdsecurity/mariadb
         crowdsecurity/pgsql 
         crowdsecurity/sshd
+        crowdsecurity/unifi
         gauth-fr/immich
+        gilbsgilbs/qbittorrent
         LePresidente/jellyfin
         LePresidente/jellyseerr
         schiz0phr3ne/prowlarr
         schiz0phr3ne/radarr
         schiz0phr3ne/sonarr
         timokoessler/uptime-kuma
-        aidalinfo/couchdb
-        crowdsecurity/unifi
-        gilbsgilbs/qbittorrent
       DOCKER_HOST: tcp://socky_proxy:${PORT_SOCKY_PROXY} # redirects socket to the proxy. Needed for the config.yaml direction to scan other docker containers
 
     volumes:
-      - ${CONFIGDIR}/crowdsec:/etc/crowdsec/
+      - ${DIR_CONFIG}/crowdsec:/etc/crowdsec/
       - ./staticconfig/crowdsec/acquis.yaml:/etc/crowdsec/acquis.yaml:ro
       - ./staticconfig/crowdsec/acquis.d/:/etc/crowdsec/acquis.d/:ro
       - ${DIR_DB}/crowdsec:/var/lib/crowdsec/data/
