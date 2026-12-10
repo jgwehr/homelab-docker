@@ -55,6 +55,7 @@ services:
 
     networks:
       - tandoor-net
+      - backup_database
 
     env_file:
       - ./staticconfig/tandoor.env
@@ -64,7 +65,7 @@ services:
       - homepage.name=Tandoor | Postgres DB
       - homepage.icon=postgres
       - homepage.weight=800
-      - dockpeek.tags=pinned,db
+      - dockpeek.tags=pinned,db,backedup
 
     volumes:
       - ${DBDIR}/tandoor_db:/var/lib/postgresql/data
@@ -96,3 +97,6 @@ networks:
     external: true
   tandoor-net:
     name: tandoor-net
+  backup_database:
+    name: backup_database
+    external: true

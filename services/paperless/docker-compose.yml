@@ -156,7 +156,7 @@ services:
       - homepage.name=Paperless | MariaDB
       - homepage.icon=mariadb
       - homepage.weight=800
-      - dockpeek.tags=db,pinned
+      - dockpeek.tags=db,pinned,backedup
 
     volumes:
       - ${DIR_DB}/paperless_database:/var/lib/mysql
